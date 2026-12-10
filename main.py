@@ -1,4 +1,4 @@
-# Brown butter brioche doughnuts — a complete, cookable recipe in under 1000 characters.
+# Brown butter brioche doughnuts, baked from scratch.
 import os
 
 RECIPE = """Brown Butter Brioche Doughnuts
@@ -7,12 +7,15 @@ Dough: 500 g bread flour, 7 g instant yeast, 60 g sugar, 8 g salt, 200 ml warm m
 
 Brown butter glaze: melt 60 g butter over medium heat until nutty and brown, about 3 minutes. Whisk in 120 g icing sugar, 30 ml milk and 5 ml vanilla until smooth. Dip each warm doughnut, let the glaze set 5 minutes, and serve."""
 
+
 def main():
-    out_dir = os.environ["MAKEFUN_OUTPUT_DIR"]
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(RECIPE)
     os.chmod(path, 0o644)
+
 
 if __name__ == "__main__":
     main()
